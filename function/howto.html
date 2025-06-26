@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Howto</title>
+    <link rel="stylesheet" href="../Assets/style.css">
+    <style>
+        
+        .body{
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 20px;
+            border: 1px solid #cccccc00;
+            border-radius: 5px;
+        }
+        img {
+            max-width: 100%; /* Make images responsive */
+            height: auto;
+            display: block; /* Prevent image from affecting layout */
+            margin: 10px auto; /* Center the image */
+        }
+         /* Add some basic styling for the steps */
+        .step {
+            margin-bottom: 20px;
+            padding: 15px;
+            border: 1px solid #eee;
+            border-radius: 8px;
+        }
+        .step-number {
+            font-weight: bold;
+            font-size: 1.2em;
+            margin-bottom: 5px;
+            color: white;
+        }
+        .step-description {
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+    <script src="../Scripts/script.js"></script>
+    <script src="../Scripts/redirect.js"></script>
+    <header>
+        <div class="nav-container">
+            <div class="nav-logo" onclick="location.href='../index.html'"><img src="../Assets/logos/logo.png" alt="" id="logoimage"><b>SUBsCRIBE</b></div>       
+
+            <div class="hamburger" onclick="toggleMenu()">
+                <div class="bar" id="bar1"></div>
+                <div class="bar" id="bar2"></div>
+                <div class="bar" id="bar3"></div>
+            </div>
+                <div class="nav-list-mobile" id="navMenu">
+                   
+                    <div onclick="location.href='plans.html'">Individual Plans</div>
+                    <div onclick="opencombo()">Combo Plans: comming soon</div>
+                    <div onclick="openhts()">How to Subscribe</div>
+                    <div onclick="location.href='Terms&Conditions.html'">Terms & Conditions</div>
+                    <div onclick="location.href='contactus.html'">Contact Us</div>
+                    <div onclick="location.href='aboutus.html'">About Us</div>
+                    <span>Web version 1.4.05</span>
+                </div>
+        </div>
+    </header>
+    <main>
+
+    <h2 style="color: white;">How to Purchase</h2>
+
+    <div class="step">
+        <div class="step-number">Step 1: Open Plans List</div>
+        <div class="step-description"></div>
+         <img src="../Assets/process/page1.png" alt="Screenshot of Plan Selection"> </div>
+
+    <div class="step">
+        <div class="step-number">Step 2: Select Your Plan</div>
+        <div class="step-description"></div>
+         <img src="../Assets/process/page2.png" alt="Screenshot of Purchase Button"> </div>
+
+    <div class="step">
+        <div class="step-number">Step 3: Read the details and Continue</div>
+        <div class="step-description"></div>
+         <img src="../Assets/process/page3.png" alt="Screenshot of Checkout Page"> </div>
+
+    <div class="step">
+        <div class="step-number">Step 4: Click On Place Order</div>
+        <div class="step-description"></div>
+        <img src="../Assets/process/page4.png" alt="Screenshot of Checkout Page"> 
+    </div>
+    <div class="step">
+        <div class="step-number">Step 5: Send the message</div>
+        <div class="step-description"></div>
+        <img src="../Assets/process/page5.png" alt="Screenshot of Checkout Page"> 
+    </div>
+    <div class="step">
+        <div class="step-number">Step 6: Recieve the reply</div>
+        <div class="step-description"></div>
+        <img src="../Assets/process/page6.png" alt="Screenshot of Checkout Page"> 
+    </div>
+    <div class="step">
+        <div class="step-number">Step 7: back to website</div>
+        <div class="step-description"></div>
+        <img src="../Assets/process/page7.png" alt="Screenshot of Checkout Page"> 
+    </div>
+
+     
+
+   
+    </main>
+</body>
+</html>

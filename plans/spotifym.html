@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spotify Premium</title>
+    <link rel="stylesheet" href="../Assets/plan.css">
+    <link rel="stylesheet" href="../Assets/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>        
+        .container {
+        max-width: 800px;
+        margin:auto;
+        padding: 0px 20px 100px 20px;
+        border: 1px solid #cccccc00;
+        border-radius: 5px;
+        color:white
+        }
+        
+        h2 {
+          margin-bottom: 10px;
+        }
+        
+        .feature-row {
+          display: flex;
+          align-items: center;
+          margin-bottom: 15px;
+        }
+        
+        .feature-icon {
+          width: 30px;
+          height: 30px;
+          margin-right: 10px;
+        }
+        
+        .feature-text {
+          flex-grow: 1; /* Allow text to take up remaining space */
+        }
+        
+        .feature-text span {
+          font-weight: bold;
+        }
+        </style>
+</head>
+<body>
+    <script src="../Scripts/script.js"></script>
+    <script src="../Scripts/redirect.js"></script>
+    <main>
+        <div class="defination"><img src="../Assets/logos/spotify.jpg" alt="">Spotify Premium 
+            <img src="../Assets/icons/own.png" alt="" style="border: none;width: 20px;margin-left:5px"></div>
+        <div class="slider-container">
+                <button class="prev-btn">&lt;</button>
+                <div class="slider-wrapper">
+                  <img src="../Assets/movieposter/Spotify1.png" alt="Image 1">
+                  <img src="../Assets/movieposter/spotify2.png" alt="Image 2">
+                  </div>
+                  <button class="next-btn">&gt;</button>
+        </div>
+              
+              <div class="slider-dots">
+                <span class="dot active"></span>
+                <span class="dot"></span>
+              
+              </div>
+        <div class="info">
+            <div class="product-card">
+                <div class="product-title">
+                  <span class="product-badge">A large collection of premium audio</span> 
+                Spotify searves a huge number of songs in high quality, Start a Jam with your friend
+                or try beln 
+                </div>
+              
+                <div class="product-rating">
+                  <div class="rating-stars">
+                    <i class="fa fa-star"></i>
+                    <i class="fa fa-star"></i>
+                    <i class="fa fa-star"></i>
+                    <i class="fa fa-star"></i>
+                    <i class="fa fa-star"></i>
+                    
+                    
+                  </div>
+                  5 <span>(5 ratings)</span>
+                </div>
+              
+                <div class="product-price">
+                    <span id="actlprice"><s>₹119</s></span>
+                    <span class="product-discount">₹35</span>
+                </div>
+              
+                <div class="product-assured">
+                  <img src="../Assets/icons/assured.png" alt="Assured Logo">
+                  
+                  <i style="color:rgb(71, 252, 0)">SUBsCRIBE assured</i> 
+                </div>
+              
+            
+              
+              </div>
+        </div>
+        <div class="details">
+            <div class="container">
+                <h2>Highlights</h2>
+                
+              
+                <div class="feature-row">
+                  <img class="feature-icon" src="../Assets/icons/audio.png" alt="2764"> 
+                  <div class="feature-text">
+                    Audio Quality <br>
+                    <span> Highest Audio Quality 320 Kbps </span><br>
+                    
+                  </div>
+                </div>
+
+                <div class="feature-row">
+                    <img class="feature-icon" src="../Assets/icons/Plans.png" alt="7457"> 
+                    <div class="feature-text">
+                     Video Quality<br>
+                      <span>Standard Quality</span><br>
+                      Spotify Provieds loop video in music and some music contails full length video
+                    </div>
+                  </div>
+              
+                <div class="feature-row">
+                  <img class="feature-icon" src="../Assets/icons/stream.png" alt="7584"> 
+                  <div class="feature-text">
+                    Streaming Mode <br>
+                    <span>Online and Offline Streaming</span><br>
+                    Both You can Listen online or download Songs
+                  </div>
+                </div>
+
+                <div class="feature-row">
+                  <img class="feature-icon" src="../Assets/icons/duration.png" alt="4545"> 
+                  <div class="feature-text">
+                    Plan Duration<br>
+                    <span>1 Months</span><br>
+                    Enjoy your musical month uninterupted.
+                  </div>
+                </div>
+              
+                <div class="feature-row">
+                  <img class="feature-icon" src="../Assets/icons/device.png" alt="4545"> 
+                  <div class="feature-text">
+                    Devices<br>
+                    <span>Mobile, Tablet, Laptop, and many audio devices</span><br>
+                    You can stream on any device
+                  </div>
+                </div>
+              
+                <div class="feature-row">
+                  <img class="feature-icon" src="../Assets/icons/phone.png" alt="8954"> 
+                  <div class="feature-text">
+                    Screen No<br>
+                    <span>1 account per purchase</span><br>
+                    This plan has no restrictions on device number
+                  </div>
+                </div>
+              
+                <div class="feature-row">
+                  <img class="feature-icon" src="../Assets/icons/own.png" alt="5916"> 
+                  <div class="feature-text">
+                    Type<br>
+                    <span>Individual Plan</span><br>
+                    You have to provide us your email to activate your plan
+                  </div>
+                </div>
+              
+              </div>
+        </div>
+        <div class="purchase-bar">
+            <div class="price">
+              <span class="discounted-price"><s class="original-price">₹119</s>₹35ⓘ</span>
+              <button class="continue-button" 
+          data-original-price="119" 
+          data-discounted-price="35" 
+          data-service-name="Spotify Premium">CONTINUE</button>
+            </div>
+            
+            <script>
+                const continueButtons = document.querySelectorAll('.continue-button');
+                
+                continueButtons.forEach(button => {
+                  button.addEventListener('click', () => {
+                    const originalPrice = button.getAttribute('data-original-price');
+                    const discountedPrice = button.getAttribute('data-discounted-price');
+                    const serviceName = button.getAttribute('data-service-name');
+                    // Redirect to purchase.html with query parameters
+                    window.location.href = `../purchase.html?originalPrice=${originalPrice}&discountedPrice=${discountedPrice}&serviceName=${serviceName}`;
+                  });
+                });
+                </script>
+          </div>
+    </main>
+    <script>
+        const sliderWrapper = document.querySelector('.slider-wrapper');
+        const sliderImages = document.querySelectorAll('.slider-wrapper img');
+        const dots = document.querySelectorAll('.dot');
+        const prevBtn = document.querySelector('.prev-btn');
+        const nextBtn = document.querySelector('.next-btn');
+        let currentIndex = 0;
+
+                    function showSlide(n) {
+            currentIndex = (n + sliderImages.length) % sliderImages.length; 
+            const translateX = -currentIndex * 200/ sliderImages.length; // Correct calculation
+            sliderWrapper.style.transform = `translateX(${translateX}%)`; 
+
+            dots.forEach(dot => dot.classList.remove('active'));
+            dots[currentIndex].classList.add('active');
+            }
+
+        // Initial slide
+        showSlide(0);
+
+        // Dot click event listeners
+        dots.forEach((dot, index) => {
+        dot.addEventListener('click', () => {
+            showSlide(index);
+        });
+        });
+
+        // Previous button click event listener
+        prevBtn.addEventListener('click', () => {
+        showSlide(currentIndex - 1);
+        });
+
+        // Next button click event listener
+        nextBtn.addEventListener('click', () => {
+        showSlide(currentIndex + 1);
+        });
+
+    </script>
+</body>
+</html>

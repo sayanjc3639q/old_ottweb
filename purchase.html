@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Purchase Page</title>
+    <link rel="stylesheet" href="Assets/style.css">
+    <style>
+        body{
+            color: wheat;
+        }
+
+        .summary{
+            max-width: 800px;
+            margin: 10px 20px 0px 20px;
+            padding: 10px;
+            color: #23486A;
+            border: 1px solid #cccccc00;
+            border-radius: 5px;
+            background-color: #EFB036;
+        }
+        .copoun{
+            max-width: 800px;
+            margin: 10px 20px 0px 20px;
+            padding: 20px;
+            border: 1px solid #cccccc00;
+            border-radius: 5px;
+            background-color: burlywood;
+            color: #23486A;
+        }
+
+        .copoun >input{
+            height:30px;
+            border-radius: 5px;
+            border: none;
+            padding: 5px;
+            
+        }
+        .copoun > button{
+            background-color: #EFB036;
+            font-size: 18px;
+            border-radius: 5px;
+            border: none;
+            padding: 10px;
+            transform: translateY(1px);
+            color: #23486A;
+            font-weight: bold;
+            transition: 0.3s ease;
+        }
+        .copoun > button:hover{
+            transform: scale(1.1);
+            color: white;
+        }
+
+
+
+        .final{
+            max-width: 800px;
+            margin: 10px 20px 0px 20px;
+            padding: 20px;
+            border: 1px solid #cccccc00;
+            border-radius: 5px;
+            background-color: #EFB036;
+            color: #23486A;
+        }
+
+        .final >button{
+            background-color: #23486A;
+            font-size: 18px;
+            border-radius: 5px;
+            border: none;
+            padding: 10px;
+            transform: translateY(1px);
+            color: wheat;
+            font-weight: bold;
+            margin-bottom: 15px;
+            transition: 0.3s ease;
+        }
+
+        .final >button:hover{
+            transform: scale(1.1);
+            color: white;
+        }
+        #am{
+            font-size: 25px;
+        }
+
+
+    #order-processed-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background-color: #23486A; /* Semi-transparent black background */
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 1000; /* Ensure it's on top */
+      display: none; /* Initially hidden */
+    }
+
+    #order-processed-message {
+      background-color: #23486A;
+      padding: 20px;
+      border-radius: 5px;
+      text-align: center;
+    }
+
+    #homee{
+            background-color: #EFB036;
+            font-size: 18px;
+            border-radius: 10px;
+            border: none;
+            padding: 10px;
+            transform: translateY(1px);
+            color: black;
+            font-weight: bold;
+            margin-bottom: 15px;
+            transition: 0.3s ease;
+        }
+
+    #homee:hover{
+        transform: scale(1.1);
+            color: white;
+    }
+
+    </style>
+</head>
+<body>
+    <script src="Scripts/script.js"></script>
+    <script src="Scripts/redirect.js"></script>
+    <header>
+        <div class="nav-container">
+            <div class="nav-logo"><img src="Assets/logos/logo.png" alt="" id="logoimage"><b>SUBsCRIBE</b></div>       
+
+            <div class="hamburger" onclick="toggleMenu()">
+                <div class="bar" id="bar1"></div>
+                <div class="bar" id="bar2"></div>
+                <div class="bar" id="bar3"></div>
+            </div>
+                <div class="nav-list-mobile" id="navMenu">
+                    <button class="btn-login" onclick="loginopen()">Login</button>
+                    <div onclick="location.href='Function/plans.html'">Individual Plans</div>
+                    <div onclick="opencombo()">Combo Plans</div>
+                    <div onclick="openhts()">How to Subscribe</div>
+                    <div onclick="location.href='Function/Terms&Conditions.html'">Terms & Conditions</div>
+                    <div onclick="location.href='Function/contactus.html'">Contact Us</div>
+                    <div onclick="location.href='Function/aboutus.html'">About Us</div>
+                    <span>Web version 1.4.05</span>
+                </div>
+        </div>
+    </header>
+    <main>
+        <div class="summary">
+            <h3>Order Summary</h3>
+            <p>Service: <b><span id="serviceName"></span></b></p>
+            <p>Original Price: <b>₹<span id="originalPrice"></b></span></p>
+            <p>Discounted Price: <b>₹<span id="discountedPrice"></b></span></p>
+        </div>
+        <div class="copoun">
+            <h2>Apply Coupon (Optional)</h2>
+            <input type="text" id="couponCode" placeholder="Enter Coupon Code">
+            <button onclick="applyCoupon()">Apply</button>
+         </div>
+        <div class="final" style="line-height: 0.9;">
+            <p>You have to Pay total amount of <b id="am">₹<span id="totalAmount"></b></span></p>
+
+            <button onclick="proceedToPayment()">Place Order</button><br>
+            <i style="line-height: 0.9;"> By placing the order, we assume you are agreed to our terms and conditions.</i>
+        </div>
+
+        <div id="order-processed-overlay">
+            
+            <div id="order-processed-message">
+            <img src="Assets/logos/logo.png" alt="logo" style="width: 50px;">
+              <h2>Order Processed Successfully!</h2>
+              <p>Thank you for your order.</p>
+              <p>Your order ID is: <span id="finalOrderId"></span></p> <p>We will contact you soon.</p>
+              <button id="homee" onclick="location.href='index.html'">Continue to Home</button>
+              <p><i>Failed to process Order?
+                <a href="Function/contactus.html" style="color:#EFB036">Click here</a></i></p>
+            </div>
+          </div>
+
+        <script>
+        
+
+        const params = new URLSearchParams(window.location.search);
+        const originalPrice = params.get('originalPrice');
+        const discountedPrice = params.get('discountedPrice');
+        const serviceName = params.get('serviceName');
+
+        document.getElementById('originalPrice').textContent = originalPrice;
+        document.getElementById('discountedPrice').textContent = discountedPrice;
+        document.getElementById('serviceName').textContent = serviceName;
+        document.getElementById('totalAmount').textContent = discountedPrice; // Initially, total amount is discounted price
+
+        function applyCoupon() {
+            // TODO: Implement coupon code validation and discount calculation here
+            // For now, let's assume a 10% discount for demonstration
+            const couponCode = document.getElementById('couponCode').value;
+            if (serviceName === "Spotify Premium" && couponCode === 'Music25') { // Replace with actual coupon code
+            const discountAmount = 5; // ₹5  discount
+            const newTotal = discountedPrice - discountAmount;
+            document.getElementById('totalAmount').textContent = newTotal.toFixed(2); 
+            alert("Copun code applied succes fully")
+            } else {
+            alert("Invalid coupon code.");
+            }
+        }
+
+    function proceedToPayment() {
+    // Get the final total amount
+    const totalAmount = parseFloat(document.getElementById('totalAmount').textContent); // Parse as float
+    
+    if (isNaN(totalAmount) || totalAmount === 0) {
+    alert("Invalid order, please select a plan before placing order again");
+    window.location.href = "Function/plans.html";
+    return; // Stop further processing
+  }
+
+    // Generate a unique order ID
+    const date = new Date();
+    const year = date.getFullYear().toString().substr(-2); 
+    const month = (date.getMonth() + 1).toString().padStart(2, '0');
+    const day = date.getDate().toString().padStart(2, '0');
+    const hours = date.getHours().toString().padStart(2, '0');
+    const minutes = date.getMinutes().toString().padStart(2, '0');
+    const randomNum = Math.floor(Math.random() * 100); // Generate a 2-digit random number
+    const orderId = `25${month}${day}${hours}${minutes}${randomNum}`;
+
+ 
+    // Create the WhatsApp message
+    const message = `Your order for ${serviceName} of amount ₹${totalAmount} has been placed succesfully. Your order id : *${orderId}*. \n _Thanks for choosing us_ \n Your order will procces soon. \n ${date}`;
+
+    // Create the WhatsApp URL
+    const whatsappUrl = `https://api.whatsapp.com/send?phone=+919339183910&text=${encodeURIComponent(message)}`;
+
+    // Open WhatsApp in the browser
+    window.open(whatsappUrl, '_blank'); 
+
+
+    
+   // Show the overlay and message
+   document.getElementById('order-processed-overlay').style.display = 'flex';
+       document.getElementById('finalOrderId').textContent = orderId;
+
+      // Clear session storage and URL parameters (important!)
+      sessionStorage.clear(); // Clear all session storage
+      window.history.replaceState(null, document.title, window.location.pathname); // Remove URL parameters
+
+      // Prevent going back to the purchase page
+      setTimeout(() => {
+        window.location.href = 'index.html'; // Or your desired redirect
+      }, 100000); // Redirect after 100 seconds (adjust as needed)
+    
+      
+    }
+
+        </script>
+    </main>
+</body>
+</html>

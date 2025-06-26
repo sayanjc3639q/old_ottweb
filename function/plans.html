@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SUBsCRIBE - Plans</title>
+    <link rel="stylesheet" href="../Assets/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"> 
+</head>
+<body>
+    <script src="../Scripts/script.js"></script>
+    <script src="../Scripts/redirect.js"></script>
+    
+    <header>
+        <div class="nav-container">
+            <div class="nav-logo" onclick="location.href='../index.html'"><img src="../Assets/logos/logo.png" alt=""><b>SUBsCRIBE</b></div>       
+
+            <div class="hamburger" onclick="toggleMenu()">
+                <div class="bar" id="bar1"></div>
+                <div class="bar" id="bar2"></div>
+                <div class="bar" id="bar3"></div>
+            </div>
+                <div class="nav-list-mobile" id="navMenu">
+                   
+                    <div onclick="openindvp()">Individual Plans</div>
+                    <div onclick="opencombo()">Combo Plans:<i> comming soom</i></div>
+                    <div onclick="location.href='howto.html'">How to Subscribe</div>
+                    <div onclick="location.href='Terms&Conditions.html'">Terms & Conditions</div>
+                    <div onclick="location.href='contactus.html'">Contact Us</div>
+                    <div onclick="location.href='aboutus.html'">About Us</div>
+                    <span>Web version 1.4.05</span>
+                </div>
+        </div>
+        <section class="search-filter">
+            <div class="search-container">
+                <input type="text" class="search-input" placeholder="Search plans...">
+                <i class="search-icon" style="color: #cf3333;">&#128269;</i> </div>
+          </section>
+    </header>
+   
+      <section class="plan-list">
+        <div class="plan-card" onclick="location.href='../Plans/netflix-lite.html'">
+          <img src="../Assets/logos/netflixlitepp.png" alt="">
+          <div class="description">
+            <h3>Netflix Lite</h3>
+            <i>The global streaming giant with a vast library of movies, TV shows, and documentaries.</i><br>
+            <span id="price">₹70 <s>₹649</s><i>89% off</i></span>
+
+          </div>
+        </div>
+    
+        <div class="plan-card" onclick="location.href='../Plans/netflix.html'">
+            <img src="../Assets/logos/netflixpp.png" alt="">
+            <div class="description">
+              <h3>Netflix</h3>
+              <i>The global streaming giant with a vast library of movies, TV shows, and documentaries.</i><br>
+              <span id="price">₹149 <s>₹649</s><i>77% off</i></span>
+        </div>
+        </div>
+
+        <div class="plan-card" onclick="location.href='../Plans/primevideom.html'">
+            <img src="../Assets/logos/primelitepp.png" alt="">
+            <div class="description">
+                <h3>Prime Video 1M</h3>
+                <i>Amazon's streaming service offering movies, TV shows, and original content alongside Prime benefits.</i><br>
+                <span id="price">₹50 <s>₹300</s><i>83% off</i></span>
+            </div>
+        </div>
+
+        <div class="plan-card" onclick="location.href='../plans/disneyphotstarm.html'">
+            <img src="../Assets/logos/jiopp.png" alt="">
+            <div class="description">
+                <h3>Jio Cinema</h3>
+                <i>The world's most popular music streaming platform with millions of songs, podcasts, and audiobooks.</i><br>
+                <span id="price" style="font-size: 16px;">Redirect JioHotstar <s></s><i></i></span>
+            </div>
+        </div>
+
+        <div class="plan-card" onclick="location.href='../Plans/primevideo.html'">
+            <img src="../Assets/logos/primepp.png" alt="">
+            <div class="description">
+                <h3>Prime Video 1Y</h3>
+                <i>Amazon's streaming service offering movies, TV shows, and original content alongside Prime benefits.</i>
+                <span id="price">₹300<s>₹1499</s><i>80% off</i></span>
+            </div>
+        </div>
+
+        <div class="plan-card" onclick="location.href='../Plans/disneyphotstarm.html'">
+            <img src="../Assets/logos/jiostarbanner.jpg" alt="">
+            <div class="description">
+                <h3>Jio Hotstar 1M</h3>
+                <i>Home to Disney, Marvel, Star Wars, Pixar, and National Geographic content, plus popular Indian shows and live sports.</i><br>
+                <span id="price">₹50 <s>₹149</s><i>66% off</i></span>
+            </div>
+        </div>
+
+        <div class="plan-card" onclick="location.href='../Plans/disneyphotstar.html'">
+            <img src="../Assets/logos/jiostarbanner.jpg" alt="">
+            <div class="description">
+                <h3>Jio Hotstar 3M</h3>
+                <i>Home to Disney, Marvel, Star Wars, Pixar, and National Geographic content, plus popular Indian shows and live sports.</i><br>
+                <span id="price">₹150 <s>₹499</s><i>70% off</i></span>
+            </div>
+        </div>
+
+        <div class="plan-card" onclick="location.href='../Plans/spotifym.html'">
+            <img src="../Assets/logos/Spotifympp.png" alt="">
+            <div class="description">
+                <h3>Spotify 1M <i class="fas fa-check-circle" style="color: rgb(255, 208, 0);"></i></h3>
+                <i>The world's most popular music streaming platform with millions of songs, podcasts, and audiobooks.</i><br>
+                <span id="price">₹35 <s>₹119</s><i>70% off</i></span>
+            </div>
+        </div>
+
+
+        <div class="plan-card" onclick="location.href='../Plans/spotify.html'">
+            <img src="../Assets/logos/Spotifyypp.png" alt="">
+            <div class="description">
+                <h3>Spotify 1Y <i class="fas fa-check-circle" style="color: rgb(255, 208, 0);"></i></h3>
+                <i>The world's most popular music streaming platform with millions of songs, podcasts, and audiobooks.</i><br>
+                <span id="price">₹360 <s>₹2149</s><i>83% off</i></span>
+            </div>
+        </div>
+
+        <div class="plan-card" onclick="location.href='../Plans/youtube.html'">
+            <img src="../Assets/logos/youtubepp.png" alt="">
+            <div class="description">
+                <h3>Youtube <i class="fas fa-check-circle" style="color: rgb(255, 208, 0);"></i></h3>
+                <i>The ultimate video platform for entertainment, education, and everything in between.</i><br>
+                <span id="price">₹50 <s>₹299</s><i>83% off</i></span>
+            </div>
+        </div>
+
+        <div class="plan-card">
+            <img src="../Assets/logos/Hoichoi.jpg" alt="">
+            <div class="description">
+                <h3>Hoichoi</h3>
+                <i>The ultimate video platform Searves Bengali Contents, Bengali classical and commercial movies and TV shows<i><br>
+                <span id="price"><i>Out of Stock</i></span>
+            </div>
+        </div>
+
+        <div class="plan-card">
+            <img src="../Assets/logos/ZEE5.jpg" alt="">
+            <div class="description">
+                <h3>ZEE5</h3>
+                <i>A leading Indian streaming platform with a strong focus on Indian movies, TV shows, and regional content.</i><br>
+                <span id="price"><i>Comming soon..</i></span>
+            </div>
+        </div>
+
+        <div class="plan-card">
+            <img src="../Assets/logos/sony.webp" alt="">
+            <div class="description">
+                <h3>Sony LIV</h3>
+                <i>A popular Indian platform offering live sports, original shows, and a diverse selection of movies and TV series.</i><br>
+                <span id="price"><i>Comming Soon..</i></span>
+            </div>
+        </div>
+
+
+
+     
+    
+      </section>
+      <script>
+        const searchInput = document.querySelector('.search-input');
+        const planCards = document.querySelectorAll('.plan-card');
+    
+        searchInput.addEventListener('input', (e) => {
+          const searchTerm = e.target.value.toLowerCase();
+          planCards.forEach(card => {
+            const cardTitle = card.querySelector('h3').textContent.toLowerCase();
+            if (cardTitle.includes(searchTerm)) {
+              card.style.display = 'block';
+              card.style.display = 'flex'
+            } else {
+              card.style.display = 'none';
+            }
+          });
+        });
+      </script>
+</body>
+</html>

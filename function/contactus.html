@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SUBsCRIBE - Contact Us</title>
+    <link rel="stylesheet" href="../Assets/style.css">
+</head>
+<body>
+    <script src="../Scripts/script.js"></script>
+    <script src="../Scripts/redirect.js"></script>
+    
+    <header>
+        <div class="nav-container">
+            <div class="nav-logo" onclick="location.href='../index.html'"><img src="../Assets/logos/logo.png" alt=""><b>SUBsCRIBE</b></div>       
+
+            <div class="hamburger" onclick="toggleMenu()">
+                <div class="bar" id="bar1"></div>
+                <div class="bar" id="bar2"></div>
+                <div class="bar" id="bar3"></div>
+            </div>
+                <div class="nav-list-mobile" id="navMenu">
+                    
+                    <div onclick="location.href='plans.html'">Individual Plans</div>
+                    <div onclick="opencombo()">Combo Plans:<i> comming soom</i></div>
+                    <div onclick="location.href='howto.html'">How to Subscribe</div>
+                    <div onclick="location.href='Terms&Conditions.html'">Terms & Conditions</div>
+                    <div onclick="location.href='contactus.html'">Contact Us</div>
+                    <div onclick="location.href='aboutus.html'">About Us</div>
+                    <span>Web version 1.4.05</span>
+                </div>
+        </div>
+    </header>
+   <main>
+    <div class="email"><b>Share Your Thoughts & Help Us Improve</b>
+        <p>For a long time we are working on this project, your valuable suggestion or report 
+            will help us to improve.
+        </p>
+        <button onclick="sendEmail()" ><img src="../Assets/icons/email.png" alt="">Email us</button>
+    </div>
+    <div class="whatsapp"><b>Quick Support for Purchase Issues</b>
+        <p>Need Help with Your Order?,Get Help with Your Order Now, <i>chat with us</i></p>
+        <button onclick="openWhatsApp()"><img src="../Assets/icons/whatsapp.webp" alt="">Chat with us</button>
+        
+    </div>
+   </main>
+</body>
+</html>

@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>SUBsCRIBE-home</title>
+    <link rel="stylesheet" href="Assets/style.css">
+    
+</head>
+<body>
+    
+    <script src="Scripts/script.js"></script>
+    <script src="Scripts/redirect.js"></script>
+    <header>
+        <div class="nav-container">
+            <div class="nav-logo" onclick="openhome()"><img src="Assets/logos/logo.png" alt="" id="logoimage"><b>SUBsCRIBE</b></div>       
+
+            <div class="hamburger" onclick="toggleMenu()">
+                <div class="bar" id="bar1"></div>
+                <div class="bar" id="bar2"></div>
+                <div class="bar" id="bar3"></div>
+            </div>
+                <div class="nav-list-mobile" id="navMenu">
+                    <div onclick="location.href='Function/plans.html'">Individual Plans</div>
+                    <div onclick="opencombo()">Combo Plans:<i> comming soom</i></div>
+                    <div onclick="location.href='Function/howto.html'">How to Subscribe</div>
+                    <div onclick="location.href='Function/Terms&Conditions.html'">Terms & Conditions</div>
+                    <div onclick="location.href='Function/contactus.html'">Contact Us</div>
+                    <div onclick="location.href='Function/aboutus.html'">About Us</div>
+                    <span>Web version 1.4.05</span>
+                </div>
+        </div>
+    </header>
+    <main>
+        <div class="advetise">
+            <div class="continue-button" 
+            data-original-price="229" 
+            data-discounted-price="160" 
+            data-service-name="Watcho Flexi Combo Pack">
+            <img class="image-wrapper" src="Assets/movieposter/combooffer.gif" alt="">
+            </div>
+        </div>
+
+        <script>
+            const continueButtons = document.querySelectorAll('.continue-button');
+            
+            continueButtons.forEach(button => {
+              button.addEventListener('click', () => {
+                const originalPrice = button.getAttribute('data-original-price');
+                const discountedPrice = button.getAttribute('data-discounted-price');
+                const serviceName = button.getAttribute('data-service-name');
+                // Redirect to purchase.html with query parameters
+                window.location.href = `../purchase.html?originalPrice=${originalPrice}&discountedPrice=${discountedPrice}&serviceName=${serviceName}`;
+              });
+            });
+            </script>
+   
+
+        <div class="imgott">
+         <span> Available OTTs</span>
+         <div class="scrolling-container">
+            <div class="scrolling-wrapper" id="scrollingWrapper">
+                <div class="item"><img src="Assets/logos/Netflix.jpg" alt="Netflix"></div>
+                <div class="item"><img src="Assets/logos/jiostar.webp" alt="Disney+"></div>
+                <div class="item"><img src="Assets/logos/primevideo.jpg" alt="Prime Video"></div>
+                <div class="item"><img src="Assets/logos/Hoichoi.jpg" alt="Hoichoi"></div>
+                <div class="item"><img src="Assets/logos/spotify.jpg" alt="Spotify"></div>
+                <div class="item"><img src="Assets/logos/ZEE5.jpg" alt="ZEE5"></div>
+                <div class="item"><img src="Assets/logos/youtube.png" alt="Youtube"></div>
+                <div class="item"><img src="Assets/logos/sony.webp" alt="Sony"></div>
+                <div class="item"><img src="Assets/logos/chrunchroll.webp" alt="chrunchroll"></div>
+                <div class="item"><img src="Assets/logos/jio.webp" alt="jio"></div>
+                <div class="item"><img src="Assets/logos/discovery+.webp" alt="discovery"></div>
+
+
+                <script>
+                    const scrollingWrapper = document.getElementById('scrollingWrapper');
+                    const items = scrollingWrapper.querySelectorAll('.item');
+                    const numItems = items.length;
+                    let scrollAmount = 0;
+                    let isDragging = false;
+                    let startX;
+                    let animationFrameId; // Store animation frame ID
+                
+                    // Clone items
+                    for (let i = 0; i < numItems * 2; i++) {
+                        scrollingWrapper.appendChild(items[i % numItems].cloneNode(true));
+                    }
+                
+                    function dragStart(e) {
+                        isDragging = true;
+                        startX = e.type.startsWith('touch') ? e.touches[0].clientX : e.clientX;
+                        cancelAnimationFrame(animationFrameId); // Stop any ongoing animation
+                    }
+                
+                    function dragging(e) {
+                        if (!isDragging) return;
+                        e.preventDefault();
+                        const x = e.type.startsWith('touch') ? e.touches[0].clientX : e.clientX;
+                        const diff = x - startX;
+                        scrollAmount += diff;
+                        startX = x;
+                
+                        // Use requestAnimationFrame for smoother animation
+                        animationFrameId = requestAnimationFrame(() => {
+                            scrollingWrapper.style.transform = `translateX(${scrollAmount}px)`;
+                        });
+                
+                        // Infinite scroll logic
+                        if (scrollAmount <= -(numItems * 80)) {
+                            scrollAmount += numItems * 80;
+                            scrollingWrapper.style.transform = `translateX(${scrollAmount}px)`;
+                        } else if (scrollAmount >= 0) {
+                            scrollAmount -= numItems * 110;
+                            scrollingWrapper.style.transform = `translateX(${scrollAmount}px)`;
+                        }
+                    }
+                
+                    function dragEnd() {
+                        isDragging = false;
+                        cancelAnimationFrame(animationFrameId);
+                    }
+                
+                    scrollingWrapper.addEventListener('mousedown', dragStart);
+                    scrollingWrapper.addEventListener('mousemove', dragging);
+                    scrollingWrapper.addEventListener('mouseup', dragEnd);
+                    scrollingWrapper.addEventListener('mouseleave', dragEnd);
+                
+                    scrollingWrapper.addEventListener('touchstart', dragStart);
+                    scrollingWrapper.addEventListener('touchmove', dragging);
+                    scrollingWrapper.addEventListener('touchend', dragEnd);
+                
+                    scrollingWrapper.style.cursor = 'grab';
+                </script>
+            </div>
+        </div>
+        </div>
+        <div class="explore">
+            <!-- From Uiverse.io by Ashon-G --> 
+            <button class="uiverse" onclick="location.href='Function/plans.html'">
+                <div class="wrapper">
+                <span>Explore Plans</span>
+                <div class="circle circle-12"></div>
+                <div class="circle circle-11"></div>
+                <div class="circle circle-10"></div>
+                <div class="circle circle-9"></div>
+                <div class="circle circle-8"></div>
+                <div class="circle circle-7"></div>
+                <div class="circle circle-6"></div>
+                <div class="circle circle-5"></div>
+                <div class="circle circle-4"></div>
+                <div class="circle circle-3"></div>
+                <div class="circle circle-2"></div>
+                <div class="circle circle-1"></div>
+                </div>
+            </button>
+  
+        </div>
+        <div id="welcome-section" style="display: none;">
+            <h2>Welcome <span id="user-name"></span> !</h2>
+            <div id="plans-container"></div>
+            <button id="logout-btn">Logout</button>
+        </div>
+        <div id="login-section">
+            If you have already purchased a plan then
+            <input type="text" id="emailOrPhone" placeholder="Email or Phone" oninput="this.value = this.value.toLowerCase()">
+            <input type="password" id="pin" placeholder="PIN">
+            
+            <button id="login-btn">Login</button>
+        </div>
+
+        <div class="outro">
+            <b id="q">Why SUBsCRIBE ?</b>
+            <p>All Movies and TV shows  are scattred in diffrent OTT Platforms, It is too expensive to 
+                buy every ott and it will also be  costly for a single person. Our Vision to Making a rental system
+                of OTT platform with <b>minimum cost</b> and flexible for short duration. No tension of subscribiton, purchase 
+                and watch as you like.
+            </p>
+        </div>
+        <div class="faq">
+            <div class="faq-container">
+                <h2 style="color:#EFB036;">Some FAQs</h1>
+                <div class="faq-item">
+                    <div class="faq-question">Do I have to Subscribe to a Plan?</div>
+                    <div class="faq-answer">
+                       You dont have to Subscribe, The plans are available for <b style="color: #EFB036;">one time purchase</b>, select the duration
+                       you need and purchase.
+                    </div>
+                </div>
+            
+                <div class="faq-item">
+                    <div class="faq-question">How do I track my plan Period?</div>
+                    <div class="faq-answer">
+                       After Purchasing any plan you will be notified your plan end date. And We will send you a notification
+                       one day before your plan ends.
+                    </div>
+                </div>
+            
+                <div class="faq-item">
+                    <div class="faq-question">What payment methods do you accept?</div>
+                    <div class="faq-answer">
+                       We accept kind of payment methode are available(Credit Card,Debit Card,Net Banking,UPI),We Mostly prefer
+                       <b style="color: #EFB036;">UPI transactions </b>for better service. <i>You can use cash if you are dealing with 
+                        an SUBsCRIBE agent.
+                       </i>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">How to Purchase these Plans?</div>
+                    <div class="faq-answer">
+                        Select your plan according to your need. Then click on <i>Buy Now</i>, You 
+                        will be redirected to our Official Whatsapp account. Send the order Message.
+                        Your Plan Will be activated soon. For detailed info <a href="Function/howto.html" style="color:#EFB036">click here</a>
+                    </div>
+                </div>
+                    <div class="faq-item">
+                    <div class="faq-question">How do I acces my plans ?</div>
+                    <div class="faq-answer">
+                        After Purchasing the plan, you will be provided with a User Id and OTP/ Password.
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">Can I cancel my Plan?</div>
+                    <div class="faq-answer">You are not eligible to cancel the plan midway of valid Period.
+                        As it is an one time purchse, No refund will be done.
+                    </div>
+                </div>
+            </div>
+            <script>
+                const faqItems = document.querySelectorAll('.faq-item');
+            
+                faqItems.forEach(item => {
+                    item.addEventListener('click', () => {
+                        item.classList.toggle('open');
+                    });
+                });
+            </script>
+        </div>
+        
+        <div class="contactus">
+            <b>Your Issue Still Unsolved! </b>
+            <p>Contact Us or Support Us</p>
+            <button id="contactus" onclick="location.href='Function/contactus.html'"><img src="Assets/icons/contact.png" alt="">Contact Us</button>
+        </div>
+
+    </main>
+    <script>
+        if ('WebSocket' in window) {
+            (function () {
+                function refreshCSS() {
+                    var sheets = [].slice.call(document.getElementsByTagName("link"));
+                    var head = document.getElementsByTagName("head")[0];
+                    for (var i = 0; i < sheets.length; ++i) {
+                        var elem = sheets[i];
+                        var parent = elem.parentElement || head;
+                        parent.removeChild(elem);
+                        var rel = elem.rel;
+                        if (elem.href && typeof rel != "string" || rel.length == 0 || rel.toLowerCase() == "stylesheet") {
+                            var url = elem.href.replace(/(&|\?)_cacheOverride=\d+/, '');
+                            elem.href = url + (url.indexOf('?') >= 0 ? '&' : '?') + '_cacheOverride=' + (new Date().valueOf());
+                        }
+                        parent.appendChild(elem);
+                    }
+                }
+                var protocol = window.location.protocol === 'http:' ? 'ws://' : 'wss://';
+                var address = protocol + window.location.host + window.location.pathname + '/ws';
+                var socket = new WebSocket(address);
+                socket.onmessage = function (msg) {
+                    if (msg.data == 'reload') window.location.reload();
+                    else if (msg.data == 'refreshcss') refreshCSS();
+                };
+                if (sessionStorage && !sessionStorage.getItem('IsThisFirstTime_Log_From_LiveServer')) {
+                    console.log('Live reload enabled.');
+                    sessionStorage.setItem('IsThisFirstTime_Log_From_LiveServer', true);
+                }
+            })();
+        }
+        else {
+            console.error('Upgrade your browser. This Browser is NOT supported WebSocket for Live-Reloading.');
+        }
+    </script>
+     <script>
+        // Override the browser's back/forward navigation behavior
+        window.onload = function () {
+            // Push a dummy history state to lock the user
+            history.pushState(null, null, window.location.href);
+
+            // Prevent back or forward navigation by listening to the popstate event
+            window.addEventListener("popstate", function (event) {
+                // Re-push the state to ensure the user stays on the current page
+                history.pushState(null, null, window.location.href);
+                alert("Navigation is disabled on this page.");
+            });
+        };
+
+        // Optional: Prevent forward navigation (edge case)
+        window.addEventListener("pageshow", function (event) {
+            if (event.persisted) {
+                history.pushState(null, null, window.location.href);
+            }
+        });
+    </script>
+    
+</body>
+</html>
